@@ -148,7 +148,7 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
                 <div key={option.id} className="min-w-0">
                   <Label className="text-xs text-muted-foreground">{option.label}</Label>
                   <Select
-                    value={options[option.id]}
+                    value={options[option.id] ?? option.defaultValue}
                     onValueChange={(value) =>
                       setOptions((prev) => ({ ...prev, [option.id]: value }))
                     }
