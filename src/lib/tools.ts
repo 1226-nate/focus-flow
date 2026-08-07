@@ -62,6 +62,34 @@ export const TOOLS: ToolMeta[] = [
       "Follow up on an unanswered invoice, keeping the relationship warm",
       "Introduce a new team member to a partner organisation",
     ],
+    fields: [
+      {
+        id: "Recipient",
+        label: "Recipient",
+        type: "input",
+        placeholder: "e.g. Sarah Chen, Head of Marketing at Northwind",
+      },
+      {
+        id: "Subject",
+        label: "Subject (optional)",
+        type: "input",
+        placeholder: "Leave blank and the assistant will write one",
+      },
+      {
+        id: "Email purpose",
+        label: "Email purpose",
+        type: "textarea",
+        primary: true,
+        placeholder:
+          "e.g. Request Friday off for a family commitment and offer to hand over my open tasks.",
+      },
+      {
+        id: "Key points",
+        label: "Key points to include",
+        type: "textarea",
+        placeholder: "One point per line — dates, numbers, attachments, next steps…",
+      },
+    ],
     options: [
       {
         id: "tone",
