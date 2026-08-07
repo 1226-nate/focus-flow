@@ -224,7 +224,7 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
             size="lg"
             className="mt-5 w-full rounded-2xl"
             disabled={loading}
-            onClick={() => void generate({ input, options })}
+            onClick={() => void generate({ input: composedInput, options })}
           >
             {loading ? (
               <>
