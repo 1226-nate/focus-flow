@@ -16,6 +16,16 @@ export type ToolOption = {
   defaultValue: string;
 };
 
+export type ToolField = {
+  id: string;
+  label: string;
+  placeholder?: string;
+  type: "input" | "textarea";
+  /** The field example chips fill, and the one required before generating. */
+  primary?: boolean;
+  hint?: string;
+};
+
 export type ToolMeta = {
   id: ToolId | "chat";
   path: string;
@@ -27,6 +37,7 @@ export type ToolMeta = {
   instructions?: string;
   placeholder?: string;
   examples?: string[];
+  fields?: ToolField[];
   options?: ToolOption[];
   sections?: string[];
 };
