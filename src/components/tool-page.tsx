@@ -1,6 +1,6 @@
 import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, Eraser, Loader2, RotateCcw, Sparkles, Trash2, Wand2 } from "lucide-react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { ResponsibleAiNotice } from "@/components/responsible-ai-notice";
@@ -323,16 +323,15 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
                       <Trash2 className="size-3.5" />
                     </Button>
                   </div>
-                  <Textarea
+                  <AutoTextarea
                     value={section.content}
-                    aria-label={section.heading}
+                    aria-label={`${section.heading} content`}
                     onChange={(e) =>
                       setSections((prev) =>
                         prev.map((s, i) => (i === index ? { ...s, content: e.target.value } : s)),
                       )
                     }
-                    className="mt-1.5 min-h-24 resize-y rounded-2xl bg-card font-sans text-sm leading-relaxed"
-                    style={{ height: "auto" }}
+                    className="mt-1.5 min-h-24 resize-none overflow-hidden rounded-2xl bg-card font-sans text-sm leading-relaxed transition-colors hover:border-primary/40"
                   />
                 </div>
               ))}
