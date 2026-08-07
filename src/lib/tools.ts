@@ -205,13 +205,35 @@ export const TOOLS: ToolMeta[] = [
     icon: Telescope,
     accent: "mango",
     instructions:
-      "Paste the article, report or notes you want analysed — or simply name a topic you need to understand quickly.",
+      "Name a topic, paste an article, or drop in a website URL — you can combine all three.",
     placeholder:
       "e.g. Explain hybrid work policy trends for mid-size tech companies in 2026 — or paste an article here.",
     examples: [
       "Summarise the key arguments in this article",
       "Explain retrieval-augmented generation for a non-technical audience",
       "Compare project management methodologies for a small remote team",
+    ],
+    fields: [
+      {
+        id: "Topic",
+        label: "Topic",
+        type: "input",
+        primary: true,
+        placeholder: "e.g. Hybrid work policy trends for mid-size tech companies",
+      },
+      {
+        id: "Website URL",
+        label: "Website URL (optional)",
+        type: "input",
+        placeholder: "https://example.com/article",
+        hint: "The assistant can't browse the web — paste the text below for the most accurate analysis.",
+      },
+      {
+        id: "Pasted article",
+        label: "Paste article or notes (optional)",
+        type: "textarea",
+        placeholder: "Paste the full article, report or notes here…",
+      },
     ],
     options: [
       {
