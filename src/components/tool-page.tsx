@@ -41,8 +41,13 @@ function parseSections(text: string): Section[] {
 export function ToolPage({ tool }: { tool: ToolMeta }) {
   const toolId = tool.id as ToolId;
   const run = useServerFn(generateToolOutput);
+  const fields = tool.fields;
+  const primaryFieldId = fields?.find((f) => f.primary)?.id ?? fields?.[0]?.id;
 
   const [input, setInput] = useState("");
+  const [fieldValues, setFieldValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries((fields ?? []).map((f) => [f.id, ""])),
+  );
   const [options, setOptions] = useState<Record<string, string>>(() =>
     Object.fromEntries((tool.options ?? []).map((o) => [o.id, o.defaultValue])),
   );
@@ -51,10 +56,19 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
   const [copied, setCopied] = useState(false);
   const lastRequest = useRef<{ input: string; options: Record<string, string> } | null>(null);
 
+  const composedInput = useMemo(() => {
+    if (!fields) return input;
+    return fields
+      .filter((f) => (fieldValues[f.id] ?? "").trim().length > 0)
+      .map((f) => `${f.id}:\n${(fieldValues[f.id] ?? "").trim()}`)
+      .join("\n\n");
+  }, [fields, fieldValues, input]);
+
   const plainText = useMemo(
     () => sections.map((s) => `${s.heading}\n${s.content}`).join("\n\n"),
     [sections],
   );
+
 
   const generate = useCallback(
     async (payload: { input: string; options: Record<string, string> }) => {
