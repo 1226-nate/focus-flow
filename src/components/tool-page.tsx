@@ -39,6 +39,17 @@ function parseSections(text: string): Section[] {
   return usable.length > 0 ? usable : [{ heading: "Result", content: text.trim() }];
 }
 
+function AutoTextarea(props: React.ComponentProps<typeof Textarea>) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [props.value]);
+  return <Textarea ref={ref} {...props} />;
+}
+
 export function ToolPage({ tool }: { tool: ToolMeta }) {
   const toolId = tool.id as ToolId;
   const run = useServerFn(generateToolOutput);
