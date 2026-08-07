@@ -34,7 +34,8 @@ Sections to return, in this exact order:
 ## Closing
 ## Signature
 
-Keep the email body tight (roughly 80-200 words), scannable, and free of filler. Use [Your Name] style placeholders only when the detail is genuinely unknown.`,
+Keep the email body tight (roughly 80-200 words), scannable, and free of filler. Use [Your Name] style placeholders only when the detail is genuinely unknown.
+The user input may arrive as labelled blocks (Recipient, Subject, Email purpose, Key points). Address the named recipient, reuse a supplied Subject verbatim (otherwise write one), and make sure every key point is covered.`,
         prompt: input,
       };
     }
