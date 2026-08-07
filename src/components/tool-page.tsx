@@ -140,7 +140,11 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
                 <button
                   key={example}
                   type="button"
-                  onClick={() => setInput(example)}
+                  onClick={() =>
+                    primaryFieldId
+                      ? setFieldValues((prev) => ({ ...prev, [primaryFieldId]: example }))
+                      : setInput(example)
+                  }
                   className="rounded-full border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
                 >
                   {example}
@@ -149,12 +153,44 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
             </div>
           )}
 
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={tool.placeholder}
-            className="mt-4 min-h-44 resize-y rounded-2xl bg-card text-sm sm:min-h-56"
-          />
+          {fields ? (
+            <div className="mt-4 space-y-4">
+              {fields.map((field) => (
+                <div key={field.id}>
+                  <Label className="text-xs text-muted-foreground">{field.label}</Label>
+                  {field.type === "input" ? (
+                    <Input
+                      value={fieldValues[field.id] ?? ""}
+                      onChange={(e) =>
+                        setFieldValues((prev) => ({ ...prev, [field.id]: e.target.value }))
+                      }
+                      placeholder={field.placeholder}
+                      className="mt-1.5 rounded-2xl bg-card text-sm"
+                    />
+                  ) : (
+                    <Textarea
+                      value={fieldValues[field.id] ?? ""}
+                      onChange={(e) =>
+                        setFieldValues((prev) => ({ ...prev, [field.id]: e.target.value }))
+                      }
+                      placeholder={field.placeholder}
+                      className="mt-1.5 min-h-28 resize-y rounded-2xl bg-card text-sm"
+                    />
+                  )}
+                  {field.hint && (
+                    <p className="mt-1.5 text-xs text-muted-foreground">{field.hint}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={tool.placeholder}
+              className="mt-4 min-h-44 resize-y rounded-2xl bg-card text-sm sm:min-h-56"
+            />
+          )}
 
           {tool.options && tool.options.length > 0 && (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
