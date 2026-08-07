@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ResponsibleAiNotice } from "@/components/responsible-ai-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -41,8 +42,13 @@ function parseSections(text: string): Section[] {
 export function ToolPage({ tool }: { tool: ToolMeta }) {
   const toolId = tool.id as ToolId;
   const run = useServerFn(generateToolOutput);
+  const fields = tool.fields;
+  const primaryFieldId = fields?.find((f) => f.primary)?.id ?? fields?.[0]?.id;
 
   const [input, setInput] = useState("");
+  const [fieldValues, setFieldValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries((fields ?? []).map((f) => [f.id, ""])),
+  );
   const [options, setOptions] = useState<Record<string, string>>(() =>
     Object.fromEntries((tool.options ?? []).map((o) => [o.id, o.defaultValue])),
   );
@@ -51,10 +57,19 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
   const [copied, setCopied] = useState(false);
   const lastRequest = useRef<{ input: string; options: Record<string, string> } | null>(null);
 
+  const composedInput = useMemo(() => {
+    if (!fields) return input;
+    return fields
+      .filter((f) => (fieldValues[f.id] ?? "").trim().length > 0)
+      .map((f) => `${f.id}:\n${(fieldValues[f.id] ?? "").trim()}`)
+      .join("\n\n");
+  }, [fields, fieldValues, input]);
+
   const plainText = useMemo(
     () => sections.map((s) => `${s.heading}\n${s.content}`).join("\n\n"),
     [sections],
   );
+
 
   const generate = useCallback(
     async (payload: { input: string; options: Record<string, string> }) => {
@@ -126,7 +141,11 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
                 <button
                   key={example}
                   type="button"
-                  onClick={() => setInput(example)}
+                  onClick={() =>
+                    primaryFieldId
+                      ? setFieldValues((prev) => ({ ...prev, [primaryFieldId]: example }))
+                      : setInput(example)
+                  }
                   className="rounded-full border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-accent hover:text-accent-foreground"
                 >
                   {example}
@@ -135,12 +154,44 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
             </div>
           )}
 
-          <Textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={tool.placeholder}
-            className="mt-4 min-h-44 resize-y rounded-2xl bg-card text-sm sm:min-h-56"
-          />
+          {fields ? (
+            <div className="mt-4 space-y-4">
+              {fields.map((field) => (
+                <div key={field.id}>
+                  <Label className="text-xs text-muted-foreground">{field.label}</Label>
+                  {field.type === "input" ? (
+                    <Input
+                      value={fieldValues[field.id] ?? ""}
+                      onChange={(e) =>
+                        setFieldValues((prev) => ({ ...prev, [field.id]: e.target.value }))
+                      }
+                      placeholder={field.placeholder}
+                      className="mt-1.5 rounded-2xl bg-card text-sm"
+                    />
+                  ) : (
+                    <Textarea
+                      value={fieldValues[field.id] ?? ""}
+                      onChange={(e) =>
+                        setFieldValues((prev) => ({ ...prev, [field.id]: e.target.value }))
+                      }
+                      placeholder={field.placeholder}
+                      className="mt-1.5 min-h-28 resize-y rounded-2xl bg-card text-sm"
+                    />
+                  )}
+                  {field.hint && (
+                    <p className="mt-1.5 text-xs text-muted-foreground">{field.hint}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={tool.placeholder}
+              className="mt-4 min-h-44 resize-y rounded-2xl bg-card text-sm sm:min-h-56"
+            />
+          )}
 
           {tool.options && tool.options.length > 0 && (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -173,7 +224,7 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
             size="lg"
             className="mt-5 w-full rounded-2xl"
             disabled={loading}
-            onClick={() => void generate({ input, options })}
+            onClick={() => void generate({ input: composedInput, options })}
           >
             {loading ? (
               <>

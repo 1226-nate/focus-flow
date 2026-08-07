@@ -16,6 +16,16 @@ export type ToolOption = {
   defaultValue: string;
 };
 
+export type ToolField = {
+  id: string;
+  label: string;
+  placeholder?: string;
+  type: "input" | "textarea";
+  /** The field example chips fill, and the one required before generating. */
+  primary?: boolean;
+  hint?: string;
+};
+
 export type ToolMeta = {
   id: ToolId | "chat";
   path: string;
@@ -27,6 +37,7 @@ export type ToolMeta = {
   instructions?: string;
   placeholder?: string;
   examples?: string[];
+  fields?: ToolField[];
   options?: ToolOption[];
   sections?: string[];
 };
@@ -50,6 +61,34 @@ export const TOOLS: ToolMeta[] = [
       "Politely decline a meeting invitation and suggest an alternative",
       "Follow up on an unanswered invoice, keeping the relationship warm",
       "Introduce a new team member to a partner organisation",
+    ],
+    fields: [
+      {
+        id: "Recipient",
+        label: "Recipient",
+        type: "input",
+        placeholder: "e.g. Sarah Chen, Head of Marketing at Northwind",
+      },
+      {
+        id: "Subject",
+        label: "Subject (optional)",
+        type: "input",
+        placeholder: "Leave blank and the assistant will write one",
+      },
+      {
+        id: "Email purpose",
+        label: "Email purpose",
+        type: "textarea",
+        primary: true,
+        placeholder:
+          "e.g. Request Friday off for a family commitment and offer to hand over my open tasks.",
+      },
+      {
+        id: "Key points",
+        label: "Key points to include",
+        type: "textarea",
+        placeholder: "One point per line — dates, numbers, attachments, next steps…",
+      },
     ],
     options: [
       {
@@ -166,13 +205,35 @@ export const TOOLS: ToolMeta[] = [
     icon: Telescope,
     accent: "mango",
     instructions:
-      "Paste the article, report or notes you want analysed — or simply name a topic you need to understand quickly.",
+      "Name a topic, paste an article, or drop in a website URL — you can combine all three.",
     placeholder:
       "e.g. Explain hybrid work policy trends for mid-size tech companies in 2026 — or paste an article here.",
     examples: [
       "Summarise the key arguments in this article",
       "Explain retrieval-augmented generation for a non-technical audience",
       "Compare project management methodologies for a small remote team",
+    ],
+    fields: [
+      {
+        id: "Topic",
+        label: "Topic",
+        type: "input",
+        primary: true,
+        placeholder: "e.g. Hybrid work policy trends for mid-size tech companies",
+      },
+      {
+        id: "Website URL",
+        label: "Website URL (optional)",
+        type: "input",
+        placeholder: "https://example.com/article",
+        hint: "The assistant can't browse the web — paste the text below for the most accurate analysis.",
+      },
+      {
+        id: "Pasted article",
+        label: "Paste article or notes (optional)",
+        type: "textarea",
+        placeholder: "Paste the full article, report or notes here…",
+      },
     ],
     options: [
       {

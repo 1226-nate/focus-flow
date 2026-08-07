@@ -34,7 +34,8 @@ Sections to return, in this exact order:
 ## Closing
 ## Signature
 
-Keep the email body tight (roughly 80-200 words), scannable, and free of filler. Use [Your Name] style placeholders only when the detail is genuinely unknown.`,
+Keep the email body tight (roughly 80-200 words), scannable, and free of filler. Use [Your Name] style placeholders only when the detail is genuinely unknown.
+The user input may arrive as labelled blocks (Recipient, Subject, Email purpose, Key points). Address the named recipient, reuse a supplied Subject verbatim (otherwise write one), and make sure every key point is covered.`,
         prompt: input,
       };
     }
@@ -87,6 +88,7 @@ For a daily schedule use "- 09:00-10:30 — Task" time blocks. For a weekly sche
 
 You are a sharp research analyst who explains things clearly to busy professionals. Depth: ${depth}.
 If the user pasted source text, ground everything in it. If they named a topic, rely on well-established knowledge and flag anything uncertain or fast-moving.
+Input may arrive as labelled blocks (Topic, Website URL, Pasted article). You cannot browse the web: if a URL is given without pasted text, work from the topic and what you know, and note in the Summary that the linked page was not read.
 
 Sections to return, in this exact order:
 ## Summary
