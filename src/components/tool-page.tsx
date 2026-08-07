@@ -1,5 +1,5 @@
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Copy, Eraser, Loader2, RotateCcw, Sparkles, Wand2 } from "lucide-react";
+import { Check, Copy, Eraser, Loader2, RotateCcw, Sparkles, Trash2, Wand2 } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -301,10 +301,28 @@ export function ToolPage({ tool }: { tool: ToolMeta }) {
           ) : (
             <div className="mt-4 space-y-4">
               {sections.map((section, index) => (
-                <div key={`${section.heading}-${index}`}>
-                  <h3 className="text-xs font-bold uppercase tracking-wide text-primary">
-                    {section.heading}
-                  </h3>
+                <div key={`section-${index}`}>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      value={section.heading}
+                      aria-label={`Section title ${index + 1}`}
+                      onChange={(e) =>
+                        setSections((prev) =>
+                          prev.map((s, i) => (i === index ? { ...s, heading: e.target.value } : s)),
+                        )
+                      }
+                      className="h-8 flex-1 border-transparent bg-transparent px-1 text-xs font-bold uppercase tracking-wide text-primary shadow-none focus-visible:border-input focus-visible:bg-card"
+                    />
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={`Delete section ${section.heading || index + 1}`}
+                      className="shrink-0 rounded-full text-muted-foreground hover:text-destructive"
+                      onClick={() => setSections((prev) => prev.filter((_, i) => i !== index))}
+                    >
+                      <Trash2 className="size-3.5" />
+                    </Button>
+                  </div>
                   <Textarea
                     value={section.content}
                     aria-label={section.heading}
